@@ -12054,7 +12054,7 @@
 0x0063a51c	MATCH	24	ts_shapeInst.cpp	@TS@ShapeInstance@NodeInstance@animateRootUndo$qqrp16TS@ShapeInstance
 0x0063a534	MATCH	904	engine/Ts3/Code/ts_shapeInst	@TS@ShapeInstance@NodeInstance@animateThis$qqrp16TS@ShapeInstance
 0x0063a534	COPY	904	ts_shapeInst.cpp	@TS@ShapeInstance@NodeInstance@animateThis$qqrp16TS@ShapeInstance	address already matched by engine/Ts3/Code/ts_shapeInst: this copy is not the original's
-0x0063a8bc	MATCH	250	engine/Ts3/Code/ts_shapeInst	@TS@ShapeInstance@NodeInstance@animateSubtree$qqrp16TS@ShapeInstance
+0x0063a8bc	MATCH	250	engine/Ts3/Code/ts_shapeInst	@TS@ShapeInstance@NodeInstance@animate$qqrp16TS@ShapeInstance
 0x0063a9b8	MATCH	202	engine/Ts3/Code/ts_shapeInst	@TS@ShapeInstance@NodeInstance@collideLineParts$qqrrx7Point3Ft1r25%Vector$t13TS@ObjectInfo%4bool
 0x0063a9b8	MATCH	202	ts_shapeInst.cpp	@TS@ShapeInstance@NodeInstance@collideLineParts$qqrrx7Point3Ft1r25%Vector$t13TS@ObjectInfo%4bool
 0x0063aa84	MATCH	199	engine/Ts3/Code/ts_shapeInst	@TS@ShapeInstance@NodeInstance@collidePlaneParts$qqrrx7Point3Ffr25%Vector$t13TS@ObjectInfo%4bool
@@ -12901,7 +12901,8 @@
 0x00652064	MATCH	12	gOGLFn.cpp	@OpenGL@externCheckCache$qqrp14OpenGL@Surface
 0x00652070	MATCH	392	engine/Dgfx/code/gOGLFn	@OpenGL@AddVertexVTC$qqrp10GFXSurfacepx7Point3Fpx7Point2Fpx13GFXColorInfoFul
 0x00652070	COPY	380	gOGLFn.cpp	@OpenGL@AddVertexVTC$qqrp10GFXSurfacepx7Point3Fpx7Point2Fpx13GFXColorInfoFul	address already matched by engine/Dgfx/code/gOGLFn: this copy is not the original's
-0x006521f8	MATCH	1008	engine/Dgfx/code/gOGLFn	@OpenGL@emitPoly2PassMultiTexture$qqrp14OpenGL@Surface
+0x006521f8	MATCH	1008	engine/Dgfx/code/gOGLFn	@OpenGL@finishPoly2PassSGI$qqrp14OpenGL@Surface
+0x006521f8	COPY	1008	gOGLFn.cpp	@OpenGL@finishPoly2PassSGI$qqrp14OpenGL@Surface	address already matched by engine/Dgfx/code/gOGLFn: this copy is not the original's
 0x006525e8	MATCH	980	engine/Dgfx/code/gOGLFn	@OpenGL@EmitPoly2Pass$qqrp14OpenGL@Surface
 0x006525e8	COPY	980	gOGLFn.cpp	@OpenGL@EmitPoly2Pass$qqrp14OpenGL@Surface	address already matched by engine/Dgfx/code/gOGLFn: this copy is not the original's
 0x006529bc	MATCH	386	engine/Dgfx/code/gOGLFn	@OpenGL@EmitPoly2PassITRHack$qqrp14OpenGL@Surface
