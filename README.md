@@ -12,7 +12,7 @@ A byte-for-byte reimplementation of `Starsiege.exe` (Dynamix, 1999; Borland C++ 
 ## Status
 
 Every released `Starsiege.exe` is in `reference/exe/` (`reference/exe/README.md` says where each
-came from). As of 2026-12-15:
+came from). As of 2026-12-16:
 
 | version | executable | status |
 |---|---|---|
@@ -21,7 +21,7 @@ came from). As of 2026-12-15:
 | 1.004, Starsiege Players' edit | `Starsiege_1004_ssp.exe` | **identical**, byte for byte: the same source with `-DSTARSIEGE_VERSION=1004` (`bin/ssm --build 1004`), 16,694 of 16,694 functions match; CI checks it |
 | 1.004, Dynamix | `Starsiege_1004_dynamix.exe` | **identical**, byte for byte: that build with `-DSTARSIEGE_DYNAMIX`; CI checks it |
 | 1.002, Dynamix | `Starsiege_1002_dynamix.exe` | not started |
-| 1.000, Dynamix (retail) | `Starsiege_1000_dynamix.exe` | not started |
+| 1.000, Dynamix (retail) | `Starsiege_1000_dynamix.exe` | **identical**, byte for byte: the same source with `-DSTARSIEGE_VERSION=1000` (`bin/ssm --build 1000`), 16,079 of 16,079 functions match; not yet in CI ("The 1.000 build" below) |
 | the master server (`reference/mstrsvr/`) | `mstrsvr.exe` | **identical**, byte for byte: `src/engine/Tools/MasterServer` (`bin/ssm --build mstrsvr`), 53 of 53 functions match; CI checks it ("The master server" below) |
 
 ## Quick start
@@ -199,9 +199,25 @@ Dynamix's own 1.004 (`Starsiege_1004_dynamix.exe`, sha256 `a77e83e2...52c1`) com
 from the `dynamix` config (`scripts/ssm_config.py dynamix`), as its 1.003 does: each config names
 the variant's original of every release.
 
+## The 1.000 build
+
+The same tree builds the retail 1.000 (Feb 20 1999, the first CD) byte for byte too:
+`reference/exe/Starsiege_1000_dynamix.exe` (sha256 `42569d34...a298`, 3,442,688 bytes). Every command
+takes `--build 1000` first; the build compiles with `-DSTARSIEGE_VERSION=1000`, and what changed between
+1.000 and 1.003 is written under `#if STARSIEGE_VERSION == 1000` / `!= 1000` (or `< 1004`), each with an
+`//@1000 0xVA` marker (`rounds/build-1000.md`). Its link order is `builds/1000/link.order`; its state,
+`builds/1000/state/`, is not committed: the first scan writes it, in an ordinary clone (ssm does not write
+it in a git worktree):
+
+    bin/ssm --build 1000 scan              # functions: 16079 MATCH  0 REF  0 DIFF  0 LOST  0 EXTRA  (0 open)
+    bin/ssm --build 1000 link
+    bin/ssm --build 1000 image             # file: identical (3442688 bytes, sha256 42569d3408848481f994cf7684135d18a286a33554845d574e326711b8a8a298)
+
+A change must leave 1.000 as it is as well as 1.003 and 1.004. CI does not check it yet.
+
 ## The master server
 
-A third target: the studio's master server, `mstrsvr.exe` (17,920 bytes, a console program; the original is
+Another target: the studio's master server, `mstrsvr.exe` (17,920 bytes, a console program; the original is
 `reference/mstrsvr/mstrsvr.exe`, sha256 `d356d75c...8a6f`), from the four files of
 `src/engine/Tools/MasterServer` (which the game's build excludes; where the original comes from and what
 revision of the source it is: `reference/mstrsvr/README.md`). It is `--build mstrsvr`, with its own state
